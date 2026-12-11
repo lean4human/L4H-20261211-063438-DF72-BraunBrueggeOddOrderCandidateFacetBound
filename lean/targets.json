@@ -24,6 +24,30 @@
           "value": "这两个上界将补全偶数顶点候选图估计的奇数情形，并给出原作者从猜想五点三推进到猜想五点二所需的候选图比较。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound first permits eleven vertices for the even parameter and thirteen vertices for the odd parameter. No even vertex count occurs and smaller parameters cannot satisfy the lower bound.",
+        "correspondence": {
+          "conclusion": "For each branch the candidate facet count is at most the count of the comparison wedge. The even parameter branch uses unequal odd cycles and the odd parameter branch uses equal odd cycles.",
+          "correspondence": "The two local Lean functions encode the facet sum and the mixed parity count. The right sides derive from the two comparison wedges through the cycle formula and multiplicativity. The two universal conjuncts retain the original cases and direction.",
+          "definitions": "Definition Two dot One defines the symmetric edge polytope and its facet count. Definition Two dot Six defines the wedge. Definition Four dot Two defines the common endpoint path graphs. The local Lean functions use the exact arithmetic counts supplied by the paper.",
+          "hypotheses": "The vertex count is odd and at least ten. Each branch ranges over every natural parameter of the indicated parity. The range ensures all graph dimensions and arguments of the counting identities are admissible.",
+          "reviewer": "site-review-IiKELHyAtYQ6lbrpF9yejP55NgxUzjmBEW7x7g1vdrM",
+          "scope": "The question concerns the two specified families of odd order candidates. The general extremum in Conjecture Five dot Three and the mixed parity conjecture for arbitrary triples are separate statements.",
+          "source_statement": "Section Five, page twenty, the paragraph beginning with Third asks for the odd order analogue of Proposition Four dot Twelve for the two odd order candidates in Conjecture Five dot Three."
+        },
+        "dependencies": "The correspondence uses Proposition Four dot Four, Corollary Four dot Seven, Definition Three dot Three, Lemma Two dot Five and Proposition Two dot Seven. The frozen Lean file imports Mathlib for natural binomial coefficients and finite sums.",
+        "domains": "The arithmetical functions live in the natural numbers. The lower bound makes each used subtraction agree with integer subtraction. Same parity ensures that the half differences and the cycle indices are exact.",
+        "evidence": {
+          "audit_sha256": "61d877e3e9acc786ebe54dd9ffc1763615953195e2294546187bdbe44da3980c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9eb8df98fb6505df7fe17c2b8a3c740a3b383aa389b8ca40c4dbf68a23cca5c"
+        },
+        "nonvacuity": "The even branch includes the lengths five, five and two and the odd branch includes seven, five and two. Every larger parameter of the indicated parity continues to give a candidate with valid lengths.",
+        "preparer": "site-publication-499ed26becdd5afd53ab8c216fdaa3a26472236b",
+        "reviewer": "site-review-IiKELHyAtYQ6lbrpF9yejP55NgxUzjmBEW7x7g1vdrM",
+        "source_sha256": "ba665e43760d74d80a298c6ad1b91c7e48f40057cd5140ac07437ce55feceb06",
+        "target_digest": "ecb78d9fbf94bbc98dc71b3eaf6966bf6b2e267b82bd8a3e3525223d318ca71f"
+      },
       "source": {
         "authors": [
           "Benjamin Braun",
@@ -35,7 +59,7 @@
         "revision": "499ed26becdd5afd53ab8c216fdaa3a26472236b",
         "sha256": "ba665e43760d74d80a298c6ad1b91c7e48f40057cd5140ac07437ce55feceb06"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ecb78d9fbf94bbc98dc71b3eaf6966bf6b2e267b82bd8a3e3525223d318ca71f"
     }
   }
