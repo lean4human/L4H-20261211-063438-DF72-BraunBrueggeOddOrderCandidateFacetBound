@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-063438-DF72-BraunBrueggeOddOrderCandidateFacetBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple connected graph $G$ with vertex set $[n]$, let $P_G=\\operatorname{conv}\\{\\pm(e_i-e_j):\\{i,j\\}\\in E(G)\\}$ be its symmetric edge polytope, where $e_i$ denotes a standard basis vector in $\\mathbb R^n$. Write $N(G)$ for the number of facets of $P_G$. Let $CB(a,b,c)$ be the graph made from three internally disjoint paths of lengths $a,b,c$ joining two common endpoints. Let $C_m$ denote the cycle of length $m$, and let $G\\vee H$ denote the graph formed by identifying one vertex of each of the two graphs.\n\nFor odd $n=2k-1\\ge 10$, define the comparison count, as in Definition 3.3, by\n$$\nM(2k-1)=\n\\begin{cases}\nN(C_{k+1}\\vee C_{k-1}),& k\\text{ even},\\\\\nN(C_k\\vee C_k),& k\\text{ odd}.\n\\end{cases}\n$$\n\nProve both of the following inequalities for every positive integer $k$ with $n=2k-1\\ge 10$.\n$$\n\\begin{aligned}\nN(CB(k-1,k-1,2))&\\le M(2k-1) &&\\text{if }k\\text{ is even},\\\\\nN(CB(k,k-2,2))&\\le M(2k-1) &&\\text{if }k\\text{ is odd}.\n\\end{aligned}\n$$\n\nAn equivalent arithmetic formulation follows from the exact counting identities in the paper. For positive integers $a\\ge b\\ge c$ of the same parity, set\n$$\nF(a,b,c)=\\sum_{j=0}^{c}\\binom cj\\binom b{(b-c)/2+j}\\binom a{(a-c)/2+j}.\n$$\nFor odd $a\\ge b\\ge 3$, Corollary 4.7 gives\n$$\nN(CB(a,b,2))=2F(a,b,1)+abF(a-1,b-1,2).\n$$\nThe cycle counts and their multiplicativity give\n$$\nM(2k-1)=\n\\begin{cases}\n(k+1)(k-1)\\binom{k}{k/2}\\binom{k-2}{(k-2)/2},& k\\text{ even},\\\\\nk^2\\binom{k-1}{(k-1)/2}^{\\,2},& k\\text{ odd}.\n\\end{cases}\n$$\nThese identities yield the two binomial-sum inequalities formalized in the Lean target.",
+          "title": "Braun and Bruegge's facet bound for the odd-order candidate graphs",
+          "value": "The two bounds would complete the odd-order analogue of the even-order candidate estimates and supply the remaining candidate comparison needed in the proposed route from Conjecture Five dot Three to the mixed-parity bound in Conjecture Five dot Two."
+        },
+        "zh": {
+          "statement": "设 $G$ 是顶点集为 $[n]$ 的有限简单连通图，$P_G=\\operatorname{conv}\\{\\pm(e_i-e_j):\\{i,j\\}\\in E(G)\\}$ 为其对称边多胞体，其中 $e_i$ 是 $\\mathbb R^n$ 的标准基向量。记 $N(G)$ 为 $P_G$ 的棱面数。记 $CB(a,b,c)$ 为由长度分别为 $a,b,c$ 的三条内部顶点互不相交且连接同一对端点的路径构成的图。记 $C_m$ 为长度为 $m$ 的圈，$G\\vee H$ 为将两图各选一个顶点识别而得到的楔合图。\n\n对奇数 $n=2k-1\\ge 10$，按照原文定义 3.3 定义比较值\n$$\nM(2k-1)=\n\\begin{cases}\nN(C_{k+1}\\vee C_{k-1}),& k\\equiv 0\\pmod 2,\\\\\nN(C_k\\vee C_k),& k\\equiv 1\\pmod 2.\n\\end{cases}\n$$\n\n证明对每个满足 $n=2k-1\\ge 10$ 的正整数 $k$，下列两个按奇偶性区分的不等式均成立。\n$$\n\\begin{aligned}\nN(CB(k-1,k-1,2))&\\le M(2k-1) &&k\\equiv 0\\pmod 2,\\\\\nN(CB(k,k-2,2))&\\le M(2k-1) &&k\\equiv 1\\pmod 2.\n\\end{aligned}\n$$\n\n利用论文中的精确计数恒等式，这一问题可等价表为二项式系数不等式。对同奇偶的正整数 $a\\ge b\\ge c$，定义\n$$\nF(a,b,c)=\\sum_{j=0}^{c}\\binom cj\\binom b{(b-c)/2+j}\\binom a{(a-c)/2+j}.\n$$\n对奇数 $a\\ge b\\ge 3$，原文推论 4.7 给出\n$$\nN(CB(a,b,2))=2F(a,b,1)+abF(a-1,b-1,2).\n$$\n由圈的棱面数公式及楔合的乘法性可得\n$$\nM(2k-1)=\n\\begin{cases}\n(k+1)(k-1)\\binom{k}{k/2}\\binom{k-2}{(k-2)/2},& k\\equiv 0\\pmod 2,\\\\\nk^2\\binom{k-1}{(k-1)/2}^{\\,2},& k\\equiv 1\\pmod 2.\n\\end{cases}\n$$\n这些恒等式给出 Lean 目标中的两个二项式和不等式。",
+          "title": "布劳恩与布鲁格的奇数顶点候选图棱面数上界",
+          "value": "这两个上界将补全偶数顶点候选图估计的奇数情形，并给出原作者从猜想五点三推进到猜想五点二所需的候选图比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Braun",
+          "Kaitlin Bruegge"
+        ],
+        "locator": "Section Five, page twenty, the paragraph beginning with Third after Conjecture Five dot Three, of arXiv:2201.13303v4. The candidate graphs and range are specified in Conjecture Five dot Three. Proposition Four dot Twelve gives the even-order counterpart.",
+        "path": "README.md",
+        "prior_credit": "Benjamin Braun and Kaitlin Bruegge explicitly identified the odd-order bound as unproven and reported finite computational verification for odd orders below one hundred thousand. Their Proposition Four dot Four and Corollary Four dot Seven supply exact formulas for the facet counts, and Definition Three dot Three supplies the comparison family. The cycle count and wedge formulas are recalled in Lemma Two dot Five and Proposition Two dot Seven with their cited earlier work.",
+        "revision": "499ed26becdd5afd53ab8c216fdaa3a26472236b",
+        "sha256": "ba665e43760d74d80a298c6ad1b91c7e48f40057cd5140ac07437ce55feceb06"
+      },
+      "state": "preparing",
+      "target_digest": "ecb78d9fbf94bbc98dc71b3eaf6966bf6b2e267b82bd8a3e3525223d318ca71f"
+    }
+  }
 }
