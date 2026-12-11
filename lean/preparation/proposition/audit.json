@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The shortest lengths one and two give ranges with two and three summands. The length differences are even and nonnegative, so natural subtraction and division agree with the paper.",
+      "clause": "same-parity-facet-sum",
+      "conclusion": "The finite range includes the last index because it is taken below the shortest length plus one. The product of the three choose factors is unchanged.",
+      "definitions": "The first choose factor selects from the shortest path. The other two select from the respective longer paths after shifting the index by half the difference of lengths.",
+      "dependencies": "Proposition Four dot Four supplies the three path specialization. Mathlib provides finite sums and natural binomial coefficients.",
+      "hypotheses": "Both target branches use this helper only on ordered, positive triples of common parity, first with the shortest length one and then with shortest length two.",
+      "nonvacuity": "At the first even branch, the helper takes lengths five, five, one and four, four, two. Both triples instantiate its intended domain.",
+      "quantifiers": "The auxiliary function takes three natural lengths and sums over every integer index from zero through the shortest length, inclusive.",
+      "scope_and_credit": "Braun and Bruegge supply this counting definition. It is used to express the proposition and is not a separate proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first even branch the odd lengths are five and five. At the first odd branch they are seven and five. Subtracting one leaves valid even lengths.",
+      "clause": "mixed-parity-facet-count",
+      "conclusion": "The arithmetic helper gives the exact facet count for each candidate graph. Both additive terms survive the specialization of the mixed parity identity.",
+      "definitions": "The first facet sum is weighted by two and uses shortest length one. The second is weighted by the product of the two odd lengths and decrements both of those lengths.",
+      "dependencies": "This is the first identity of Corollary Four dot Seven part two with even length two, using the facet sum of Proposition Four dot Four.",
+      "hypotheses": "The candidates have odd lengths at least five and an even length of two, so the two odd lengths satisfy the hypothesis that all path lengths are at least two.",
+      "nonvacuity": "The candidates at orders eleven and thirteen yield genuine graphs with positive path lengths and fit the corollary in both cases.",
+      "quantifiers": "The formula holds for the two odd path lengths with the longer entered first and the third path fixed at length two. Both universal branches specialize it.",
+      "scope_and_credit": "Braun and Bruegge prove the counting identity. The frozen proposition asks for the ensuing upper bounds on counts over the full range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admitted even k is six, for order eleven. Values of k from zero through five never satisfy the natural number lower bound.",
+      "clause": "even-k-odd-order-bound",
+      "conclusion": "The candidate facet count is at most the comparison count. The latter is the product of the two odd cycle counts, including the correct two central binomial coefficients.",
+      "definitions": "The candidate has two paths of length k minus one and one of length two. The comparison graph is the wedge of odd cycles of lengths k plus one and k minus one.",
+      "dependencies": "The candidate comes from the first case of Conjecture Five dot Three. Definition Three dot Three, Lemma Two dot Five and Proposition Two dot Seven give the comparison value.",
+      "hypotheses": "The threshold and even parity ensure k is at least six and the two odd candidate lengths are at least five. The edge total is twice k and the vertex total is one less.",
+      "nonvacuity": "At k equal to six the candidate has paths of lengths five, five and two and the comparison wedge has cycle lengths seven and five.",
+      "quantifiers": "The first conjunct quantifies over every natural k with twice k minus one at least ten and with remainder zero upon division by two.",
+      "scope_and_credit": "This is the even parameter branch of Braun and Bruegge’s odd order question on page twenty. The even graph order result in Proposition Four dot Twelve supplies the form of the comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admitted odd k is seven, for order thirteen. The subtraction and exact division used in the relevant sum and the central binomial index are valid throughout this branch.",
+      "clause": "odd-k-odd-order-bound",
+      "conclusion": "The candidate facet count is at most the comparison count. The latter is k squared times the square of the central binomial coefficient for an odd cycle of length k.",
+      "definitions": "The candidate has paths of lengths k, k minus two and two. The comparison graph is a wedge of two odd cycles, each of length k.",
+      "dependencies": "The candidate comes from the second case of Conjecture Five dot Three. Definition Three dot Three and the odd cycle and wedge identities give the square of the single cycle count.",
+      "hypotheses": "The threshold together with odd parity gives k at least seven. The two odd lengths are positive and the shorter is at least five. The edge total is twice k and the vertex total is one less.",
+      "nonvacuity": "At k equal to seven the candidate has paths of lengths seven, five and two and the comparison wedge has two cycles of length seven.",
+      "quantifiers": "The second conjunct quantifies over every natural k with twice k minus one at least ten and with remainder one upon division by two.",
+      "scope_and_credit": "This is the odd parameter branch of the same question explicitly marked unproven by Braun and Bruegge on page twenty. Their computational check covers finitely many orders.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9eb8df98fb6505df7fe17c2b8a3c740a3b383aa389b8ca40c4dbf68a23cca5c",
+  "repository": "lean4human/L4H-20261211-063438-DF72-BraunBrueggeOddOrderCandidateFacetBound",
+  "reviewer_operation": "site-review-IiKELHyAtYQ6lbrpF9yejP55NgxUzjmBEW7x7g1vdrM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paragraph beginning with Third on page twenty identifies the missing odd order counterpart of Proposition Four dot Twelve. The first two cases of Conjecture Five dot Three fix both candidate graphs and the order range. The two Lean conjuncts check each candidate against the corresponding wedge count from Definition Three dot Three throughout that range. Corollary Four dot Seven and Proposition Four dot Four express the candidate counts, and the odd cycle formula and wedge multiplicativity express the comparison counts. This accounts for both branches without adding an extremality requirement or a restriction to finitely many orders.",
+  "source_digest": "ba665e43760d74d80a298c6ad1b91c7e48f40057cd5140ac07437ce55feceb06",
+  "target_id": "proposition"
+}

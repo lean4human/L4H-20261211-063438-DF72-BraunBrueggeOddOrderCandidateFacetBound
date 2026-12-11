@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $a\\ge b\\ge c$ of the same parity, set\n$$\nF(a,b,c)=\\sum_{j=0}^{c}\\binom cj\\binom b{(b-c)/2+j}\\binom a{(a-c)/2+j}.\n$$",
+      "id": "same-parity-facet-sum",
+      "lean_fragment": "let facetSum : ℕ → ℕ → ℕ → ℕ := fun a b c =>\n    Finset.sum (Finset.range (c + 1)) (fun j =>\n      Nat.choose c j * Nat.choose b ((b - c) / 2 + j) *\n        Nat.choose a ((a - c) / 2 + j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For odd $a\\ge b\\ge 3$, Corollary 4.7 gives\n$$\nN(CB(a,b,2))=2F(a,b,1)+abF(a-1,b-1,2).\n$$",
+      "id": "mixed-parity-facet-count",
+      "lean_fragment": "let facetCount : ℕ → ℕ → ℕ := fun a b =>\n    2 * facetSum a b 1 + a * b * facetSum (a - 1) (b - 1) 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N(CB(k-1,k-1,2))&\\le M(2k-1) &&\\text{if }k\\text{ is even},\\\\",
+      "id": "even-k-odd-order-bound",
+      "lean_fragment": "(∀ k : ℕ, 10 ≤ 2 * k - 1 → k % 2 = 0 →\n    facetCount (k - 1) (k - 1) ≤\n      (k + 1) * (k - 1) * Nat.choose k (k / 2) *\n        Nat.choose (k - 2) ((k - 2) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N(CB(k,k-2,2))&\\le M(2k-1) &&\\text{if }k\\text{ is odd}.",
+      "id": "odd-k-odd-order-bound",
+      "lean_fragment": "(∀ k : ℕ, 10 ≤ 2 * k - 1 → k % 2 = 1 →\n    facetCount k (k - 2) ≤\n      k ^ 2 * (Nat.choose (k - 1) ((k - 1) / 2)) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-499ed26becdd5afd53ab8c216fdaa3a26472236b",
+  "reading": {
+    "en": {
+      "contribution": "This formalization states one universal inequality for each parity of the parameter. It writes the two graph facet counts as finite binomial sums and the comparison wedge counts as products of odd cycle counts.",
+      "credit": "Benjamin Braun and Kaitlin Bruegge raised the odd order question, supplied the path count identities and reported numerical verification for odd orders below one hundred thousand. The paper credits Benjamin Nill for the odd cycle facet count and cites Hidefumi Ohsugi and Akiyoshi Tsuchiya and the handbook chapter by Martin Henk, Jürgen Richter-Gebert and Günter Ziegler for the wedge count.",
+      "motivation": "The candidate estimates for odd vertex counts would complete the odd order counterpart of the paper’s even order result. Together with the proposed extremal description of the path graphs, they would give the mixed parity bound in this range of odd orders.",
+      "statement": "For a finite simple connected graph $G$ with vertex set $[n]$, let $P_G=\\operatorname{conv}\\{\\pm(e_i-e_j):\\{i,j\\}\\in E(G)\\}$ be its symmetric edge polytope, where $e_i$ denotes a standard basis vector in $\\mathbb R^n$. Write $N(G)$ for the number of facets of $P_G$. Let $CB(a,b,c)$ be the graph made from three internally disjoint paths of lengths $a,b,c$ joining two common endpoints. Let $C_m$ denote the cycle of length $m$, and let $G\\vee H$ denote the graph formed by identifying one vertex of each of the two graphs.\n\nFor odd $n=2k-1\\ge 10$, define the comparison count, as in Definition 3.3, by\n$$\nM(2k-1)=\n\\begin{cases}\nN(C_{k+1}\\vee C_{k-1}),& k\\text{ even},\\\\\nN(C_k\\vee C_k),& k\\text{ odd}.\n\\end{cases}\n$$\n\nProve both of the following inequalities for every positive integer $k$ with $n=2k-1\\ge 10$.\n$$\n\\begin{aligned}\nN(CB(k-1,k-1,2))&\\le M(2k-1) &&\\text{if }k\\text{ is even},\\\\\nN(CB(k,k-2,2))&\\le M(2k-1) &&\\text{if }k\\text{ is odd}.\n\\end{aligned}\n$$\n\nAn equivalent arithmetic formulation follows from the exact counting identities in the paper. For positive integers $a\\ge b\\ge c$ of the same parity, set\n$$\nF(a,b,c)=\\sum_{j=0}^{c}\\binom cj\\binom b{(b-c)/2+j}\\binom a{(a-c)/2+j}.\n$$\nFor odd $a\\ge b\\ge 3$, Corollary 4.7 gives\n$$\nN(CB(a,b,2))=2F(a,b,1)+abF(a-1,b-1,2).\n$$\nThe cycle counts and their multiplicativity give\n$$\nM(2k-1)=\n\\begin{cases}\n(k+1)(k-1)\\binom{k}{k/2}\\binom{k-2}{(k-2)/2},& k\\text{ even},\\\\\nk^2\\binom{k-1}{(k-1)/2}^{\\,2},& k\\text{ odd}.\n\\end{cases}\n$$\nThese identities yield the two binomial-sum inequalities formalized in the Lean target.",
+      "title": "Braun and Bruegge's facet bound for the odd-order candidate graphs"
+    },
+    "zh": {
+      "contribution": "形式化按参数的奇偶性分别陈述一条全称不等式。两类候选图的棱面数用有限二项式和表示，比较用的楔合图棱面数用两个奇圈的棱面数乘积表示。",
+      "credit": "本杰明·布劳恩与凯特琳·布鲁格提出奇数顶点问题，给出路径图棱面计数恒等式，并报告对十万以下奇数顶点数的计算验证。原文将奇圈的棱面数归于 Benjamin Nill，并引用 Hidefumi Ohsugi 与 Akiyoshi Tsuchiya 的自由和结果，以及 Martin Henk、Jürgen Richter-Gebert 与 Günter Ziegler 的手册章节来说明楔合图计数。",
+      "motivation": "控制奇数顶点候选图的棱面数，可补全论文中偶数顶点结果的对应情形。结合作者猜测的路径图极值刻画，这两条上界可在上述奇数顶点范围内推出混合奇偶图的上界。",
+      "statement": "设 $G$ 是顶点集为 $[n]$ 的有限简单连通图，$P_G=\\operatorname{conv}\\{\\pm(e_i-e_j):\\{i,j\\}\\in E(G)\\}$ 为其对称边多胞体，其中 $e_i$ 是 $\\mathbb R^n$ 的标准基向量。记 $N(G)$ 为 $P_G$ 的棱面数。记 $CB(a,b,c)$ 为由长度分别为 $a,b,c$ 的三条内部顶点互不相交且连接同一对端点的路径构成的图。记 $C_m$ 为长度为 $m$ 的圈，$G\\vee H$ 为将两图各选一个顶点识别而得到的楔合图。\n\n对奇数 $n=2k-1\\ge 10$，按照原文定义 3.3 定义比较值\n$$\nM(2k-1)=\n\\begin{cases}\nN(C_{k+1}\\vee C_{k-1}),& k\\equiv 0\\pmod 2,\\\\\nN(C_k\\vee C_k),& k\\equiv 1\\pmod 2.\n\\end{cases}\n$$\n\n证明对每个满足 $n=2k-1\\ge 10$ 的正整数 $k$，下列两个按奇偶性区分的不等式均成立。\n$$\n\\begin{aligned}\nN(CB(k-1,k-1,2))&\\le M(2k-1) &&k\\equiv 0\\pmod 2,\\\\\nN(CB(k,k-2,2))&\\le M(2k-1) &&k\\equiv 1\\pmod 2.\n\\end{aligned}\n$$\n\n利用论文中的精确计数恒等式，这一问题可等价表为二项式系数不等式。对同奇偶的正整数 $a\\ge b\\ge c$，定义\n$$\nF(a,b,c)=\\sum_{j=0}^{c}\\binom cj\\binom b{(b-c)/2+j}\\binom a{(a-c)/2+j}.\n$$\n对奇数 $a\\ge b\\ge 3$，原文推论 4.7 给出\n$$\nN(CB(a,b,2))=2F(a,b,1)+abF(a-1,b-1,2).\n$$\n由圈的棱面数公式及楔合的乘法性可得\n$$\nM(2k-1)=\n\\begin{cases}\n(k+1)(k-1)\\binom{k}{k/2}\\binom{k-2}{(k-2)/2},& k\\equiv 0\\pmod 2,\\\\\nk^2\\binom{k-1}{(k-1)/2}^{\\,2},& k\\equiv 1\\pmod 2.\n\\end{cases}\n$$\n这些恒等式给出 Lean 目标中的两个二项式和不等式。",
+      "title": "布劳恩与布鲁格的奇数顶点候选图棱面数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-063438-DF72-BraunBrueggeOddOrderCandidateFacetBound",
+  "review_scope": {
+    "boundary_cases": "The lower bound first permits eleven vertices for the even parameter and thirteen vertices for the odd parameter. No even vertex count occurs and smaller parameters cannot satisfy the lower bound.",
+    "correspondence": {
+      "conclusion": "For each branch the candidate facet count is at most the count of the comparison wedge. The even parameter branch uses unequal odd cycles and the odd parameter branch uses equal odd cycles.",
+      "correspondence": "The two local Lean functions encode the facet sum and the mixed parity count. The right sides derive from the two comparison wedges through the cycle formula and multiplicativity. The two universal conjuncts retain the original cases and direction.",
+      "definitions": "Definition Two dot One defines the symmetric edge polytope and its facet count. Definition Two dot Six defines the wedge. Definition Four dot Two defines the common endpoint path graphs. The local Lean functions use the exact arithmetic counts supplied by the paper.",
+      "hypotheses": "The vertex count is odd and at least ten. Each branch ranges over every natural parameter of the indicated parity. The range ensures all graph dimensions and arguments of the counting identities are admissible.",
+      "reviewer": "site-review-IiKELHyAtYQ6lbrpF9yejP55NgxUzjmBEW7x7g1vdrM",
+      "scope": "The question concerns the two specified families of odd order candidates. The general extremum in Conjecture Five dot Three and the mixed parity conjecture for arbitrary triples are separate statements.",
+      "source_statement": "Section Five, page twenty, the paragraph beginning with Third asks for the odd order analogue of Proposition Four dot Twelve for the two odd order candidates in Conjecture Five dot Three."
+    },
+    "dependencies": "The correspondence uses Proposition Four dot Four, Corollary Four dot Seven, Definition Three dot Three, Lemma Two dot Five and Proposition Two dot Seven. The frozen Lean file imports Mathlib for natural binomial coefficients and finite sums.",
+    "domains": "The arithmetical functions live in the natural numbers. The lower bound makes each used subtraction agree with integer subtraction. Same parity ensures that the half differences and the cycle indices are exact.",
+    "nonvacuity": "The even branch includes the lengths five, five and two and the odd branch includes seven, five and two. Every larger parameter of the indicated parity continues to give a candidate with valid lengths.",
+    "preparer": "site-publication-499ed26becdd5afd53ab8c216fdaa3a26472236b",
+    "reviewer": "site-review-IiKELHyAtYQ6lbrpF9yejP55NgxUzjmBEW7x7g1vdrM",
+    "source_sha256": "ba665e43760d74d80a298c6ad1b91c7e48f40057cd5140ac07437ce55feceb06",
+    "target_digest": "ecb78d9fbf94bbc98dc71b3eaf6966bf6b2e267b82bd8a3e3525223d318ca71f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Braun",
+      "Kaitlin Bruegge"
+    ],
+    "locator": "Section Five, page twenty, the paragraph beginning with Third after Conjecture Five dot Three, of arXiv:2201.13303v4. The candidate graphs and range are specified in Conjecture Five dot Three. Proposition Four dot Twelve gives the even-order counterpart.",
+    "path": "README.md",
+    "prior_credit": "Benjamin Braun and Kaitlin Bruegge explicitly identified the odd-order bound as unproven and reported finite computational verification for odd orders below one hundred thousand. Their Proposition Four dot Four and Corollary Four dot Seven supply exact formulas for the facet counts, and Definition Three dot Three supplies the comparison family. The cycle count and wedge formulas are recalled in Lemma Two dot Five and Proposition Two dot Seven with their cited earlier work.",
+    "revision": "499ed26becdd5afd53ab8c216fdaa3a26472236b",
+    "sha256": "ba665e43760d74d80a298c6ad1b91c7e48f40057cd5140ac07437ce55feceb06"
+  },
+  "source_digest": "ba665e43760d74d80a298c6ad1b91c7e48f40057cd5140ac07437ce55feceb06",
+  "sources": {
+    "README.md": {
+      "sha256": "ba665e43760d74d80a298c6ad1b91c7e48f40057cd5140ac07437ce55feceb06"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let facetSum : ℕ → ℕ → ℕ → ℕ := fun a b c =>\n    Finset.sum (Finset.range (c + 1)) (fun j =>\n      Nat.choose c j * Nat.choose b ((b - c) / 2 + j) *\n        Nat.choose a ((a - c) / 2 + j))\n  let facetCount : ℕ → ℕ → ℕ := fun a b =>\n    2 * facetSum a b 1 + a * b * facetSum (a - 1) (b - 1) 2\n  (∀ k : ℕ, 10 ≤ 2 * k - 1 → k % 2 = 0 →\n    facetCount (k - 1) (k - 1) ≤\n      (k + 1) * (k - 1) * Nat.choose k (k / 2) *\n        Nat.choose (k - 2) ((k - 2) / 2)) ∧\n  (∀ k : ℕ, 10 ≤ 2 * k - 1 → k % 2 = 1 →\n    facetCount k (k - 2) ≤\n      k ^ 2 * (Nat.choose (k - 1) ((k - 1) / 2)) ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "ecb78d9fbf94bbc98dc71b3eaf6966bf6b2e267b82bd8a3e3525223d318ca71f"
+  },
+  "target_id": "proposition"
+}
